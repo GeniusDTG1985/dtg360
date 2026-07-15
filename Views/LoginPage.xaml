@@ -1,0 +1,147 @@
+<Page
+    x:Class="DTG360.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <Page.Resources>
+        <!-- Dark-themed input styling that blends with the dark gradient background -->
+        <SolidColorBrush x:Key="TextControlBackground" Color="#18FFFFFF" />
+        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#22FFFFFF" />
+        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#28FFFFFF" />
+        <SolidColorBrush x:Key="TextControlBorderBrush" Color="#30FFFFFF" />
+        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#50FFFFFF" />
+        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#FF0078D4" />
+        <SolidColorBrush x:Key="TextControlForeground" Color="#FFE2E8F0" />
+        <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#FFF1F5F9" />
+        <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FFFFFFFF" />
+        <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#70FFFFFF" />
+        <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#80FFFFFF" />
+        <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#70FFFFFF" />
+    </Page.Resources>
+
+    <!-- Unified layout: full-width gradient + particles + always-visible login -->
+    <Grid x:Name="RootGrid" Background="{StaticResource CoolGradient}">
+
+        <!-- Full-width particle canvas behind everything -->
+        <Canvas x:Name="DotCanvas" IsHitTestVisible="False" />
+
+        <Grid x:Name="LoginZone" HorizontalAlignment="Right" Width="360"
+              Background="Transparent" RequestedTheme="Dark">
+
+            <!-- Glassmorphic login card: always visible -->
+            <Border x:Name="LoginCard"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Right"
+                    Margin="0,0,12,0"
+                    Width="330"
+                    Opacity="1"
+                    IsHitTestVisible="True"
+                    Background="#0CFFFFFF"
+                    BorderBrush="#18FFFFFF"
+                    BorderThickness="1"
+                    CornerRadius="16"
+                    Padding="24,16">
+
+                <StackPanel Spacing="12">
+
+                    <!-- Brand header with accent bar -->
+                    <StackPanel Spacing="2" Margin="0,0,0,6">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="4" Height="28" CornerRadius="2">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#FF00B4D8" Offset="0"/>
+                                        <GradientStop Color="#FF2EC4B6" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <TextBlock Text="SIGN IN" FontSize="22" FontWeight="Bold" Foreground="White" CharacterSpacing="60"/>
+                        </StackPanel>
+                        <TextBlock Text="Enter your credentials to access the portal" FontSize="11.5" Foreground="#90FFFFFF" Margin="14,6,0,0"/>
+                    </StackPanel>
+
+                    <!-- Separator -->
+                    <Border Height="1" Background="#12FFFFFF" Margin="-36,0,-36,0"/>
+
+                    <!-- Email Input -->
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE715;" Foreground="#FF00B4D8" FontSize="11.5" VerticalAlignment="Center"/>
+                            <TextBlock Text="EMAIL" FontSize="11.5" FontWeight="SemiBold" Foreground="#80FFFFFF" CharacterSpacing="80"/>
+                        </StackPanel>
+                        <TextBox x:Name="EmailBox" PlaceholderText="email@example.com"
+                                 BorderThickness="1" CornerRadius="8" Padding="12,8" FontSize="14.5"
+                                 IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"/>
+                    </StackPanel>
+
+                    <!-- Password Input -->
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE72E;" Foreground="#FF00B4D8" FontSize="11.5" VerticalAlignment="Center"/>
+                            <TextBlock Text="PASSWORD" FontSize="11.5" FontWeight="SemiBold" Foreground="#80FFFFFF" CharacterSpacing="80"/>
+                        </StackPanel>
+                        <PasswordBox x:Name="PasswordBox" PlaceholderText="&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;&#x2022;"
+                                     BorderThickness="1" CornerRadius="8" Padding="12,8" FontSize="14.5"/>
+                    </StackPanel>
+
+                    <!-- Remember Email CheckBox -->
+                    <CheckBox x:Name="RememberEmailCheckBox" Content="Remember Email" Foreground="#80FFFFFF" FontSize="12.5"/>
+
+                    <!-- Gradient Login Button -->
+                    <Button x:Name="LoginButton" Click="LoginButton_Click"
+                            HorizontalAlignment="Stretch" Height="48" Margin="0,8,0,0"
+                            Foreground="White" FontSize="14.5" CornerRadius="8" BorderThickness="0"
+                            PointerEntered="LoginButton_PointerEntered"
+                            PointerExited="LoginButton_PointerExited"
+                            Translation="0,0,0">
+                        <Button.TranslationTransition>
+                            <Vector3Transition Components="Y" Duration="0:0:0.15"/>
+                        </Button.TranslationTransition>
+                        <Button.Resources>
+                            <LinearGradientBrush x:Key="ButtonBackground" StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FF0078D4" Offset="0"/>
+                                <GradientStop Color="#FF00B4D8" Offset="1"/>
+                            </LinearGradientBrush>
+                            <LinearGradientBrush x:Key="ButtonBackgroundPointerOver" StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FF0086F0" Offset="0"/>
+                                <GradientStop Color="#FF00C3EB" Offset="1"/>
+                            </LinearGradientBrush>
+                            <LinearGradientBrush x:Key="ButtonBackgroundPressed" StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FF0062AD" Offset="0"/>
+                                <GradientStop Color="#FF0092B0" Offset="1"/>
+                            </LinearGradientBrush>
+                            <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent"/>
+                            <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent"/>
+                        </Button.Resources>
+                        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                            <FontIcon Glyph="&#xE785;" FontSize="14.5" VerticalAlignment="Center"/>
+                            <TextBlock Text="SECURE SIGN IN" FontWeight="SemiBold" CharacterSpacing="50"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Status text for inline validation -->
+                    <TextBlock x:Name="StatusText" Foreground="#FFEF4444" HorizontalAlignment="Center"
+                               FontSize="12" TextWrapping="Wrap" HorizontalTextAlignment="Center"/>
+
+                    <!-- Loading Indicator -->
+                    <ProgressRing x:Name="LoadingRing" IsActive="False" HorizontalAlignment="Center"
+                                  Width="26" Height="26" Foreground="#FF00B4D8"/>
+
+                    <!-- Version footer -->
+                    <StackPanel HorizontalAlignment="Center" Spacing="2" Margin="0,4,0,0">
+                        <TextBlock Text="SECURE CLIENT AGENT" FontSize="8" FontWeight="SemiBold"
+                                   Foreground="#35FFFFFF" HorizontalAlignment="Center" CharacterSpacing="100"/>
+                        <TextBlock Text="v1.0" FontSize="9" Foreground="#25FFFFFF" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
+

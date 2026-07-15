@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ScreenCaptureApp (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ScreenCaptureApp (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="DTG360.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DTG360">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <LinearGradientBrush x:Key="CoolGradient" x:Name="CoolGradient" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#FF080C14" Offset="0"/>
+                <GradientStop Color="#FF111827" Offset="0.5"/>
+                <GradientStop Color="#FF1F2937" Offset="1"/>
+            </LinearGradientBrush>
+
+            <SolidColorBrush x:Key="AccentBrush" x:Name="AccentBrush" Color="#FF0078D4"/>
+            <SolidColorBrush x:Key="BackgroundBrush" x:Name="BackgroundBrush" Color="#FF1A1A1A"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
+

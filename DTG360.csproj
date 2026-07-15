@@ -1,0 +1,116 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>DTG360</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <PublishProfile>win-$(Platform).pubxml</PublishProfile>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <WindowsPackageType>None</WindowsPackageType>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <DISABLE_XAML_GENERATED_MAIN>true</DISABLE_XAML_GENERATED_MAIN>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <ApplicationIcon>Assets\APP_ICON.ico</ApplicationIcon>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+    <Content Include="Assets\LockScreenLogo.scale-200.png" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-48_altform-lightunplated.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Include="Assets\Logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\LOGO.ico" />
+    <Content Include="Assets\APP_ICON.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Compile Remove="Wrapper.cs" />
+    <None Remove="Wrapper.cs" />
+    <None Remove="setup.sed" />
+    <None Remove="Setup\**" />
+    <None Remove="SetupWizard\**" />
+    <Compile Remove="SetupWizard\**" />
+    <Page Remove="SetupWizard\**" />
+    <Content Remove="SetupWizard\**" />
+    <EmbeddedResource Remove="SetupWizard\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.1.0" />
+    <PackageReference Include="H.NotifyIcon.WinUI" Version="2.1.2" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3912.50" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.1839" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="9.0.0" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
+  </ItemGroup>
+
+  <!--
+    Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
+    Explorer "Package and Publish" context menu entry to be enabled for this project even if
+    the Windows App SDK Nuget package has not yet been restored.
+  -->
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+
+  <!-- Publish Properties -->
+  <PropertyGroup>
+    <PublishReadyToRun>False</PublishReadyToRun>
+    <PublishTrimmed>True</PublishTrimmed>
+  </PropertyGroup>
+
+  <!-- Exclude unused DLLs from WinAppSDK 2.0 that this app does not use -->
+  <Target Name="ExcludeUnusedDlls" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <!-- AI/ML runtime (~39 MB native, ~2.2 MB managed) - not used -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="%(Filename) == 'onnxruntime' Or %(Filename) == 'DirectML' Or %(Filename) == 'Microsoft.ML.OnnxRuntime'" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="%(Filename) == 'Microsoft.Windows.AI.MachineLearning' Or %(Filename) == 'Microsoft.Windows.AI.Imaging' Or %(Filename) == 'Microsoft.Windows.AI.Text'" />
+      <!-- Widgets runtime (~2.4 MB) - not used -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="%(Filename) == 'Microsoft.Windows.Widgets'" />
+      <!-- Debug symbol reader / DAC / DBI (~4 MB) - not needed in release -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="%(Filename) == 'Microsoft.DiaSymReader.Native.amd64'" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="$([System.String]::Copy('%(Filename)').StartsWith('mscordaccore'))" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="%(Filename) == 'mscordbi'" />
+      <!-- Experimental GC (~0.7 MB) - not used -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="%(Filename) == 'clrgcexp'" />
+      <!-- WinUI text editor control (~3.3 MB) - not used -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="%(Filename) == 'WinUIEdit'" />
+      <!-- Debug symbols - not needed in release -->
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="%(Extension) == '.pdb'" />
+    </ItemGroup>
+  </Target>
+</Project>
